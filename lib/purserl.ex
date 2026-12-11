@@ -1771,6 +1771,12 @@ defmodule Purserl do
       %{"errorCode" => "CannotDerive"} ->
         :error
 
+      %{"errorCode" => "CannotSkipTypeApplication"} ->
+        :error
+
+      %{"errorCode" => "InvalidFFIArity"} ->
+        :error
+
       %{"errorCode" => "CannotDeriveInvalidConstructorArg"} ->
         :error
 
@@ -2100,11 +2106,12 @@ defmodule Purserl do
         runtime_bug(
           logfile,
           {"###", "UNHANDLED_SUGGESTION_TAG",
-           "please post this dump to the purerlex developers at https://github.com/drathier/purerlex/issues/new",
+           "please post this dump to the purerlex developers at https://github.com/Lesslie-Tech/purerlex/issues/new",
            x}
         )
 
-        :warn_msg
+        # An unknown error must still be shown, only an unknown warning can be dropped.
+        if Map.get(x, :kind) == :error, do: :error, else: :warn_msg
     end
   end
 
